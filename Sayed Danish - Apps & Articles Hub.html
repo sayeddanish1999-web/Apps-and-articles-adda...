@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayed Danish | Apps & Articles</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+        }
+        /* Smooth fade transition for modal and cards */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo & Name -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:shadow-lg transition">
+                        SD
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-bold text-slate-900 text-base sm:text-lg" data-i18n="brandName">Sayed Danish</span>
+                        <span class="block text-xs text-indigo-600 font-medium" data-i18n="brandTag">Apps & Articles</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="#home" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition" data-i18n="navHome">Home</a>
+                    <a href="#apps" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition" data-i18n="navApps">Apps</a>
+                    <a href="#articles" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition" data-i18n="navArticles">Articles</a>
+                    <a href="#studio" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition" data-i18n="navWrite">Write / Add</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition" data-i18n="navContact">Contact</a>
+                </nav>
+
+                <!-- Language Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <!-- Prominent Language Toggle -->
+                    <button id="langToggle" onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs sm:text-sm font-semibold transition shadow-sm" aria-label="Toggle Language">
+                        <span id="langBadgeEN" class="px-2 py-0.5 rounded-full bg-indigo-600 text-white transition">EN</span>
+                        <span id="langBadgeHI" class="px-2 py-0.5 rounded-full text-indigo-700 transition">हिं</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition" aria-label="Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600" data-i18n="navHome">Home</a>
+            <a href="#apps" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600" data-i18n="navApps">Apps</a>
+            <a href="#articles" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600" data-i18n="navArticles">Articles</a>
+            <a href="#studio" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600" data-i18n="navWrite">Write / Add</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600" data-i18n="navContact">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-800 to-blue-700 text-white py-16 sm:py-24">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-medium text-indigo-100 mb-6" data-i18n="heroBadge">
+                ✨ Digital Business & Publishing Hub
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl mx-auto leading-tight mb-5" data-i18n="heroTitle">
+                Smart Apps & Insightful Articles for Everyday Growth
+            </h1>
+            <p class="text-base sm:text-lg text-indigo-100 max-w-2xl mx-auto mb-8 leading-relaxed" data-i18n="heroSubtitle">
+                Explore useful mobile & web apps, read practical articles in Hindi and English, and publish your own content directly from this platform.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#apps" class="px-6 py-3 rounded-xl bg-white text-indigo-700 font-semibold text-sm sm:text-base shadow-lg hover:bg-indigo-50 transition" data-i18n="heroBtnApps">
+                    Explore Apps
+                </a>
+                <a href="#studio" class="px-6 py-3 rounded-xl bg-indigo-500/30 border border-white/30 text-white font-semibold text-sm sm:text-base hover:bg-indigo-500/50 transition" data-i18n="heroBtnWrite">
+                    + Write / Publish New
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apps Showcase Section -->
+    <section id="apps" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="appsHeading">Featured Apps</h2>
+                <p class="text-slate-600 mt-1 text-sm sm:text-base" data-i18n="appsSubheading">Handcrafted tools and applications to boost productivity.</p>
+            </div>
+            <button onclick="openStudioWithType('app')" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm transition">
+                <span>+</span> <span data-i18n="btnAddApp">Add New App</span>
+            </button>
+        </div>
+
+        <!-- Apps Grid -->
+        <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Articles / Blog Section -->
+    <section id="articles" class="py-16 bg-slate-100/80 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="articlesHeading">Latest Articles</h2>
+                    <p class="text-slate-600 mt-1 text-sm sm:text-base" data-i18n="articlesSubheading">Guides, business ideas, and technology insights in Hindi & English.</p>
+                </div>
+                <button onclick="openStudioWithType('article')" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+                    <span>+</span> <span data-i18n="btnAddArticle">Write New Article</span>
+                </button>
+            </div>
+
+            <!-- Articles Grid -->
+            <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Write / Publish Studio Section -->
+    <section id="studio" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-6 py-5 text-white">
+                <h2 class="text-xl sm:text-2xl font-bold" data-i18n="studioHeading">Write / Publish Studio</h2>
+                <p class="text-indigo-100 text-sm mt-1" data-i18n="studioSubheading">Add a new App or Article directly to your website. All changes are saved automatically in your browser.</p>
+            </div>
+
+            <form id="publishForm" class="p-6 space-y-5">
+                <input type="hidden" id="editPostId" value="">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Category -->
+                    <div>
+                        <label for="postType" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelCategory">Category</label>
+                        <select id="postType" onchange="toggleFormFields()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                            <option value="app" data-i18n="optApp">App</option>
+                            <option value="article" data-i18n="optArticle">Article</option>
+                        </select>
+                    </div>
+                    <!-- Post Language Tag -->
+                    <div>
+                        <label for="postLang" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelLanguage">Post Language</label>
+                        <select id="postLang" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                            <option value="English">English</option>
+                            <option value="हिन्दी">हिन्दी (Hindi)</option>
+                            <option value="Bilingual">English & हिन्दी</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <div>
+                    <label for="postTitle" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelTitle">Title</label>
+                    <input type="text" id="postTitle" required placeholder="e.g., Smart Expense Tracker / नया बिज़नेस गाइड" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                </div>
+
+                <!-- Optional App Link or Icon Emoji -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="postIcon" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelIcon">Icon / Emoji</label>
+                        <input type="text" id="postIcon" placeholder="📱 or ✍️ or 🚀" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                    </div>
+                    <div id="appLinkContainer">
+                        <label for="postLink" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelLink">Download / Demo Link (Optional)</label>
+                        <input type="url" id="postLink" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Short Summary -->
+                <div>
+                    <label for="postSummary" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelSummary">Short Description</label>
+                    <input type="text" id="postSummary" required placeholder="A brief one-line summary..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                </div>
+
+                <!-- Full Content -->
+                <div>
+                    <label for="postContent" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="labelContent">Full Details / Article Body</label>
+                    <textarea id="postContent" rows="5" required placeholder="Write the full article or app features here..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition resize-y"></textarea>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <button type="submit" id="submitBtn" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-md transition" data-i18n="btnPublish">
+                        Publish Now
+                    </button>
+                    <button type="button" id="cancelEditBtn" onclick="resetForm()" class="hidden px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition" data-i18n="btnCancel">
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="contactHeading">Get in Touch</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="contactSubheading">Have a project idea, question about an app, or want to collaborate? Reach out anytime.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <!-- Direct Contact Info Cards -->
+                <div class="space-y-4">
+                    <a href="tel:8107117836" class="flex items-center gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-300 hover:shadow-md transition group">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl group-hover:scale-105 transition">
+                            📞
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider" data-i18n="contactPhoneLabel">Phone Number</p>
+                            <p class="text-lg font-bold text-slate-900">8107117836</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/918107117836" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 hover:border-emerald-400 hover:shadow-md transition group">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-xl group-hover:scale-105 transition">
+                            💬
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold text-emerald-700 uppercase tracking-wider" data-i18n="contactWaLabel">WhatsApp Chat</p>
+                            <p class="text-lg font-bold text-emerald-900">+91 8107117836</p>
+                        </div>
+                    </a>
+
+                    <a href="mailto:sayeddanish1999@gmail.com" class="flex items-center gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-300 hover:shadow-md transition group">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl group-hover:scale-105 transition">
+                            ✉️
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider" data-i18n="contactEmailLabel">Email Address</p>
+                            <p class="text-base sm:text-lg font-bold text-slate-900 truncate">sayeddanish1999@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Contact Form -->
+                <form id="contactForm" onsubmit="handleContactSubmit(event)" class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900" data-i18n="contactFormTitle">Send a Message</h3>
+                    <div>
+                        <input type="text" id="contactName" required placeholder="Your Name / आपका नाम" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <input type="email" id="contactEmail" required placeholder="Your Email / आपका ईमेल" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <textarea id="contactMsg" rows="4" required placeholder="Write your message... / अपना संदेश लिखें..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition" data-i18n="btnSendMsg">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <p>© 2026 <strong class="text-white">Sayed Danish</strong>. <span data-i18n="footerRights">All rights reserved.</span></p>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="tel:8107117836" class="hover:text-white transition">📞 8107117836</a>
+                <a href="mailto:sayeddanish1999@gmail.com" class="hover:text-white transition">✉️ sayeddanish1999@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reader / Details Modal -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+            <div class="flex items-start justify-between p-6 border-b border-slate-200 bg-slate-50">
+                <div class="flex items-center gap-3 pr-4">
+                    <span id="modalIcon" class="text-3xl"></span>
+                    <div>
+                        <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold mb-1"></span>
+                        <h3 id="modalTitle" class="text-xl font-bold text-slate-900 leading-snug"></h3>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition" aria-label="Close">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1 space-y-4">
+                <p id="modalSummary" class="text-slate-600 font-medium text-base border-l-4 border-indigo-500 pl-3"></p>
+                <div id="modalContent" class="text-slate-700 leading-relaxed whitespace-pre-line text-sm sm:text-base"></div>
+            </div>
+            <div class="p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition" data-i18n="btnOpenLink">Open App / Link</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="modalEditBtn" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-sm font-semibold transition" data-i18n="btnEdit">Edit</button>
+                    <button id="modalDeleteBtn" class="px-4 py-2 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 text-sm font-semibold transition" data-i18n="btnDelete">Delete</button>
+                    <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold transition" data-i18n="btnClose">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert/confirm!) -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl flex items-center gap-2 fade-in">
+        <span id="toastText">Saved!</span>
+    </div>
+
+    <script>
+        // --- 1. Bilingual Translation Dictionary ---
+        const translations = {
+            en: {
+                brandName: "Sayed Danish",
+                brandTag: "Apps & Articles",
+                navHome: "Home",
+                navApps: "Apps",
+                navArticles: "Articles",
+                navWrite: "Write / Add",
+                navContact: "Contact",
+                heroBadge: "✨ Digital Business & Publishing Hub",
+                heroTitle: "Smart Apps & Insightful Articles for Everyday Growth",
+                heroSubtitle: "Explore useful mobile & web apps, read practical articles in Hindi and English, and publish your own content directly from this platform.",
+                heroBtnApps: "Explore Apps",
+                heroBtnWrite: "+ Write / Publish New",
+                appsHeading: "Featured Apps",
+                appsSubheading: "Handcrafted tools and applications to boost productivity.",
+                btnAddApp: "Add New App",
+                articlesHeading: "Latest Articles",
+                articlesSubheading: "Guides, business ideas, and technology insights in Hindi & English.",
+                btnAddArticle: "Write New Article",
+                studioHeading: "Write / Publish Studio",
+                studioSubheading: "Add a new App or Article directly to your website. All changes are saved automatically in your browser.",
+                labelCategory: "Category",
+                optApp: "App",
+                optArticle: "Article",
+                labelLanguage: "Post Language",
+                labelTitle: "Title",
+                labelIcon: "Icon / Emoji",
+                labelLink: "Download / Demo Link (Optional)",
+                labelSummary: "Short Description",
+                labelContent: "Full Details / Article Body",
+                btnPublish: "Publish Now",
+                btnUpdate: "Update Post",
+                btnCancel: "Cancel Edit",
+                contactHeading: "Get in Touch",
+                contactSubheading: "Have a project idea, question about an app, or want to collaborate? Reach out anytime.",
+                contactPhoneLabel: "Phone Number",
+                contactWaLabel: "WhatsApp Chat",
+                contactEmailLabel: "Email Address",
+                contactFormTitle: "Send a Message",
+                btnSendMsg: "Send Message",
+                footerRights: "All rights reserved.",
+                btnView: "View Details",
+                btnRead: "Read Article",
+                btnOpenLink: "Open App / Link",
+                btnEdit: "Edit",
+                btnDelete: "Delete",
+                btnClose: "Close",
+                msgPublished: "Successfully published!",
+                msgUpdated: "Post updated!",
+                msgDeleted: "Post deleted.",
+                msgContactSent: "Thank you! Your message has been received.",
+                emptyApps: "No apps added yet. Use the Studio below to add your first app!",
+                emptyArticles: "No articles yet. Use the Studio below to write your first article!"
+            },
+            hi: {
+                brandName: "सैयद दानिश",
+                brandTag: "ऐप्स और आर्टिकल्स",
+                navHome: "होम",
+                navApps: "ऐप्स",
+                navArticles: "आर्टिकल्स",
+                navWrite: "लिखें / जोड़ें",
+                navContact: "संपर्क",
+                heroBadge: "✨ डिजिटल बिज़नेस और पब्लिशिंग हब",
+                heroTitle: "रोज़मर्रा की तरक्की के लिए स्मार्ट ऐप्स और उपयोगी आर्टिकल्स",
+                heroSubtitle: "उपयोगी मोबाइल और वेब ऐप्स खोजें, हिंदी और अंग्रेज़ी में बेहतरीन आर्टिकल्स पढ़ें और सीधे इस प्लेटफ़ॉर्म से अपनी पोस्ट पब्लिश करें।",
+                heroBtnApps: "ऐप्स देखें",
+                heroBtnWrite: "+ नया लिखें / पब्लिश करें",
+                appsHeading: "हमारे ऐप्स",
+                appsSubheading: "काम को आसान और तेज़ बनाने वाले बेहतरीन टूल्स और एप्लिकेशन्स।",
+                btnAddApp: "नया ऐप जोड़ें",
+                articlesHeading: "ताज़ा आर्टिकल्स",
+                articlesSubheading: "हिंदी और अंग्रेज़ी में गाइड, बिज़नेस आइडिया और टेक्नोलॉजी की जानकारी।",
+                btnAddArticle: "नया आर्टिकल लिखें",
+                studioHeading: "राइट / पब्लिश स्टूडियो",
+                studioSubheading: "अपनी वेबसाइट पर सीधे नया ऐप या आर्टिकल जोड़ें। सभी बदलाव आपके ब्राउज़र में ऑटोमैटिक सेव होते हैं।",
+                labelCategory: "कैटेगरी",
+                optApp: "ऐप (App)",
+                optArticle: "आर्टिकल (Article)",
+                labelLanguage: "पोस्ट की भाषा",
+                labelTitle: "शीर्षक (Title)",
+                labelIcon: "आइकन / इमोजी",
+                labelLink: "डाउनलोड / डेमो लिंक (वैकल्पिक)",
+                labelSummary: "संक्षिप्त विवरण",
+                labelContent: "पूरा विवरण / आर्टिकल लिखें",
+                btnPublish: "पब्लिश करें",
+                btnUpdate: "अपडेट करें",
+                btnCancel: "रद्द करें",
+                contactHeading: "संपर्क करें",
+                contactSubheading: "किसी प्रोजेक्ट का आइडिया हो, ऐप के बारे में पूछना हो या साथ काम करना हो, बेझिझक संपर्क करें।",
+                contactPhoneLabel: "फ़ोन नंबर",
+                contactWaLabel: "व्हाट्सएप चैट",
+                contactEmailLabel: "ईमेल पता",
+                contactFormTitle: "संदेश भेजें",
+                btnSendMsg: "संदेश भेजें",
+                footerRights: "सर्वाधिकार सुरक्षित।",
+                btnView: "विवरण देखें",
+                btnRead: "आर्टिकल पढ़ें",
+                btnOpenLink: "ऐप / लिंक खोलें",
+                btnEdit: "एडिट करें",
+                btnDelete: "डिलीट करें",
+                btnClose: "बंद करें",
+                msgPublished: "सफलतापूर्वक पब्लिश हो गया!",
+                msgUpdated: "पोस्ट अपडेट हो गई!",
+                msgDeleted: "पोस्ट डिलीट कर दी गई।",
+                msgContactSent: "धन्यवाद! आपका संदेश प्राप्त हो गया है।",
+                emptyApps: "अभी कोई ऐप नहीं जोड़ा गया है। नीचे स्टूडियो से अपना पहला ऐप जोड़ें!",
+                emptyArticles: "अभी कोई आर्टिकल नहीं है। नीचे स्टूडियो से अपना पहला आर्टिकल लिखें!"
+            }
+        };
+
+        // --- 2. Initial Sample Data (Stored in localStorage) ---
+        const defaultPosts = [
+            {
+                id: "app-1",
+                type: "app",
+                lang: "Bilingual",
+                icon: "💼",
+                title: "Smart Business Ledger",
+                summary: "Track daily income, expenses, and customer dues easily in Hindi & English.",
+                content: "Smart Business Ledger is designed for small business owners and shopkeepers.\n\nKey Features:\n• Easy daily credit/debit tracking\n• Bilingual support (Hindi & English)\n• Instant balance summary\n• Works offline on mobile browsers\n\nContact 8107117836 for custom setup.",
+                link: ""
+            },
+            {
+                id: "app-2",
+                type: "app",
+                lang: "English",
+                icon: "🧮",
+                title: "Quick GST & Profit Calculator",
+                summary: "Instant GST calculation, margin checking, and invoice estimation.",
+                content: "A lightweight utility app for freelancers and traders.\n\n• Supports 5%, 12%, 18%, 28% GST slabs\n• Calculates exact net profit margin\n• Clean, fast, and ad-free interface.",
+                link: ""
+            },
+            {
+                id: "art-1",
+                type: "article",
+                lang: "हिन्दी",
+                icon: "📈",
+                title: "डिजिटल बिज़नेस कैसे शुरू करें? (5 आसान कदम)",
+                summary: "कम लागत में ऑनलाइन अपनी पहचान बनाने और ग्राहक जोड़ने की व्यावहारिक गाइड।",
+                content: "आज के समय में किसी भी छोटे या बड़े बिज़नेस के लिए ऑनलाइन होना बहुत ज़रूरी है।\n\n1. एक साफ और मोबाइल-फ्रेंडली वेबसाइट बनाएं।\n2. व्हाट्सएप बिज़नेस और ईमेल को प्रोफेशनल तरीके से इस्तेमाल करें।\n3. अपने ग्राहकों के लिए उपयोगी जानकारी और आर्टिकल्स लिखें।\n4. अपनी सेवाओं या ऐप्स को साफ़ शब्दों में दिखाएं।\n5. नियमित रूप से कंटेंट अपडेट करते रहें।\n\nअधिक जानकारी के लिए आप मुझे 8107117836 पर कॉल या व्हाट्सएप कर सकते हैं।",
+                link: ""
+            },
+            {
+                id: "art-2",
+                type: "article",
+                lang: "English",
+                icon: "🚀",
+                title: "Why Every Local Business Needs a Simple Website",
+                summary: "Build trust, showcase your work 24/7, and turn visitors into direct WhatsApp leads.",
+                content: "Social media algorithms change every day, but your website belongs entirely to you.\n\nWith a fast bilingual website:\n• Customers can find your phone number and email immediately.\n• You can showcase all your apps and articles in one organized place.\n• You build long-term credibility and search visibility.\n\nStart small, keep your design clean, and publish useful content regularly.",
+                link: ""
+            }
+        ];
+
+        // --- 3. Application State ---
+        let currentLang = localStorage.getItem('sd_site_lang') || 'en';
+        let posts = JSON.parse(localStorage.getItem('sd_site_posts')) || defaultPosts;
+        let activeModalPostId = null;
+
+        function savePosts() {
+            localStorage.setItem('sd_site_posts', JSON.stringify(posts));
+        }
+
+        // --- 4. Language Switching ---
+        function applyLanguage() {
+            const t = translations[currentLang];
+            document.documentElement.lang = currentLang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+
+            // Update toggle pill highlight
+            const enBadge = document.getElementById('langBadgeEN');
+            const hiBadge = document.getElementById('langBadgeHI');
+            if (currentLang === 'en') {
+                enBadge.className = "px-2 py-0.5 rounded-full bg-indigo-600 text-white transition";
+                hiBadge.className = "px-2 py-0.5 rounded-full text-indigo-700 transition";
+            } else {
+                hiBadge.className = "px-2 py-0.5 rounded-full bg-indigo-600 text-white transition";
+                enBadge.className = "px-2 py-0.5 rounded-full text-indigo-700 transition";
+            }
+
+            // Update submit button text based on edit mode
+            const isEditing = Boolean(document.getElementById('editPostId').value);
+            document.getElementById('submitBtn').textContent = isEditing ? t.btnUpdate : t.btnPublish;
+
+            renderPosts();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'hi' : 'en';
+            localStorage.setItem('sd_site_lang', currentLang);
+            applyLanguage();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // --- 5. Render Apps & Articles ---
+        function renderPosts() {
+            const t = translations[currentLang];
+            const appsGrid = document.getElementById('appsGrid');
+            const articlesGrid = document.getElementById('articlesGrid');
+
+            const apps = posts.filter(p => p.type === 'app');
+            const articles = posts.filter(p => p.type === 'article');
+
+            // Render Apps
+            if (apps.length === 0) {
+                appsGrid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 bg-white rounded-2xl border border-dashed border-slate-300">${t.emptyApps}</div>`;
+            } else {
+                appsGrid.innerHTML = apps.map(app => `
+                    <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-indigo-200 transition flex flex-col justify-between fade-in">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-2xl">
+                                    ${escapeHtml(app.icon || '📱')}
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                    ${escapeHtml(app.lang || 'App')}
+                                </span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">${escapeHtml(app.title)}</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">${escapeHtml(app.summary)}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                            <button onclick="openModal('${app.id}')" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition">
+                                ${t.btnView} →
+                            </button>
+                            <div class="flex items-center gap-1">
+                                <button onclick="startEdit('${app.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition" title="${t.btnEdit}">✏️</button>
+                                <button onclick="deletePost('${app.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="${t.btnDelete}">🗑️</button>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            // Render Articles
+            if (articles.length === 0) {
+                articlesGrid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 bg-white rounded-2xl border border-dashed border-slate-300">${t.emptyArticles}</div>`;
+            } else {
+                articlesGrid.innerHTML = articles.map(art => `
+                    <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-200 transition flex flex-col justify-between fade-in">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <span class="text-2xl">${escapeHtml(art.icon || '✍️')}</span>
+                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
+                                    ${escapeHtml(art.lang || 'Article')}
+                                </span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2 leading-snug">${escapeHtml(art.title)}</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">${escapeHtml(art.summary)}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                            <button onclick="openModal('${art.id}')" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition">
+                                ${t.btnRead} →
+                            </button>
+                            <div class="flex items-center gap-1">
+                                <button onclick="startEdit('${art.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition" title="${t.btnEdit}">✏️</button>
+                                <button onclick="deletePost('${art.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="${t.btnDelete}">🗑️</button>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+            }
+        }
+
+        // --- 6. Write / Publish Studio Form ---
+        function toggleFormFields() {
+            const type = document.getElementById('postType').value;
+            document.getElementById('appLinkContainer').style.display = type === 'app' ? 'block' : 'none';
+        }
+
+        function openStudioWithType(type) {
+            resetForm();
+            document.getElementById('postType').value = type;
+            toggleFormFields();
+            document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('postTitle').focus();
+        }
+
+        document.getElementById('publishForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const t = translations[currentLang];
+            const editId = document.getElementById('editPostId').value;
+
+            const postData = {
+                id: editId || 'post-' + Date.now(),
+                type: document.getElementById('postType').value,
+                lang: document.getElementById('postLang').value,
+                title: document.getElementById('postTitle').value.trim(),
+                icon: document.getElementById('postIcon').value.trim() || (document.getElementById('postType').value === 'app' ? '📱' : '✍️'),
+                link: document.getElementById('postLink').value.trim(),
+                summary: document.getElementById('postSummary').value.trim(),
+                content: document.getElementById('postContent').value.trim(),
+            };
+
+            if (editId) {
+                posts = posts.map(p => p.id === editId ? postData : p);
+                showToast(t.msgUpdated);
+            } else {
+                posts.unshift(postData);
+                showToast(t.msgPublished);
+            }
+
+            savePosts();
+            renderPosts();
+            resetForm();
+            document.getElementById(postData.type === 'app' ? 'apps' : 'articles').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function startEdit(id) {
+            closeModal();
+            const post = posts.find(p => p.id === id);
+            if (!post) return;
+
+            document.getElementById('editPostId').value = post.id;
+            document.getElementById('postType').value = post.type;
+            document.getElementById('postLang').value = post.lang;
+            document.getElementById('postTitle').value = post.title;
+            document.getElementById('postIcon').value = post.icon;
+            document.getElementById('postLink').value = post.link || '';
+            document.getElementById('postSummary').value = post.summary;
+            document.getElementById('postContent').value = post.content;
+
+            toggleFormFields();
+            document.getElementById('submitBtn').textContent = translations[currentLang].btnUpdate;
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('publishForm').reset();
+            document.getElementById('editPostId').value = '';
+            document.getElementById('submitBtn').textContent = translations[currentLang].btnPublish;
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+            toggleFormFields();
+        }
+
+        function deletePost(id) {
+            posts = posts.filter(p => p.id !== id);
+            savePosts();
+            renderPosts();
+            closeModal();
+            showToast(translations[currentLang].msgDeleted);
+        }
+
+        // --- 7. Modal Viewer ---
+        function openModal(id) {
+            const post = posts.find(p => p.id === id);
+            if (!post) return;
+            activeModalPostId = id;
+
+            document.getElementById('modalIcon').textContent = post.icon || (post.type === 'app' ? '📱' : '✍️');
+            document.getElementById('modalTitle').textContent = post.title;
+            document.getElementById('modalSummary').textContent = post.summary;
+            document.getElementById('modalContent').textContent = post.content;
+
+            const badge = document.getElementById('modalBadge');
+            badge.textContent = `${post.type.toUpperCase()} • ${post.lang}`;
+            badge.className = post.type === 'app'
+                ? 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold mb-1 bg-indigo-100 text-indigo-700'
+                : 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold mb-1 bg-blue-100 text-blue-700';
+
+            const linkEl = document.getElementById('modalLink');
+            if (post.link) {
+                linkEl.href = post.link;
+                linkEl.classList.remove('hidden');
+            } else {
+                linkEl.classList.add('hidden');
+            }
+
+            document.getElementById('modalEditBtn').onclick = () => startEdit(id);
+            document.getElementById('modalDeleteBtn').onclick = () => deletePost(id);
+
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            activeModalPostId = null;
+        }
+
+        // --- 8. Contact Form & Helpers ---
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast(translations[currentLang].msgContactSent);
+            e.target.reset();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Initialize App
+        applyLanguage();
+    </script>
+</body>
+</html>
